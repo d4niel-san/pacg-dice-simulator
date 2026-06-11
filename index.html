@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Dados y Encuentros - PACG</title>
+  <!-- Google Fonts: Cinzel for headers (medieval/fantasy feel) and Inter for UI elements -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-decorations">
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+  </div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <div class="header-logo">
+        <svg viewBox="0 0 100 100" class="logo-icon">
+          <polygon points="50,10 90,80 10,80" fill="none" stroke="var(--gold)" stroke-width="3"/>
+          <polygon points="50,25 78,75 22,75" fill="none" stroke="var(--gold-dim)" stroke-width="1.5"/>
+          <circle cx="50" cy="55" r="12" fill="var(--gold)" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="header-titles">
+        <h1>PATHFINDER</h1>
+        <p class="subtitle">ADVENTURE CARD GAME • SIMULADOR DE ENCUENTROS</p>
+      </div>
+    </header>
+
+    <div class="grid-layout">
+      <!-- PANEL IZQUIERDO: Configuración del encuentro -->
+      <section class="panel panel-config">
+        <h2 class="panel-title">1. Configurar Dados</h2>
+        
+        <div class="dice-selector-grid">
+          <!-- Dado D4 -->
+          <div class="dice-card" id="card-d4">
+            <div class="dice-icon-wrapper">
+              <svg viewBox="0 0 50 50" class="dice-svg">
+                <!-- Outer triangle -->
+                <polygon points="25,5 45,42 5,42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                <!-- Inner lines to vertexes for 3D look -->
+                <line x1="25" y1="5" x2="25" y2="30" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <line x1="45" y1="42" x2="25" y2="30" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <line x1="5" y1="42" x2="25" y2="30" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <text x="25" y="40" font-family="Inter" font-size="9" font-weight="700" fill="currentColor" text-anchor="middle">d4</text>
+              </svg>
+            </div>
+            <span class="dice-name">D4</span>
+            <div class="dice-controls">
+              <button class="btn-dice-adjust minus" onclick="adjustDice('d4', -1)">−</button>
+              <span class="dice-count" id="count-d4">0</span>
+              <button class="btn-dice-adjust plus" onclick="adjustDice('d4', 1)">+</button>
+            </div>
+          </div>
+
+          <!-- Dado D6 -->
+          <div class="dice-card" id="card-d6">
+            <div class="dice-icon-wrapper">
+              <svg viewBox="0 0 50 50" class="dice-svg">
+                <!-- Isometric Cube View -->
+                <polygon points="25,5 45,15 45,35 25,45 5,35 5,15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                <!-- Center vertical line -->
+                <line x1="25" y1="45" x2="25" y2="25" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <!-- Left angle line -->
+                <line x1="5" y1="15" x2="25" y2="25" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <!-- Right angle line -->
+                <line x1="45" y1="15" x2="25" y2="25" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <!-- Top peak line -->
+                <line x1="25" y1="5" x2="25" y2="25" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <text x="25" y="38" font-family="Inter" font-size="9" font-weight="700" fill="currentColor" text-anchor="middle">d6</text>
+              </svg>
+            </div>
+            <span class="dice-name">D6</span>
+            <div class="dice-controls">
+              <button class="btn-dice-adjust minus" onclick="adjustDice('d6', -1)">−</button>
+              <span class="dice-count" id="count-d6">0</span>
+              <button class="btn-dice-adjust plus" onclick="adjustDice('d6', 1)">+</button>
+            </div>
+          </div>
+
+          <!-- Dado D8 -->
+          <div class="dice-card" id="card-d8">
+            <div class="dice-icon-wrapper">
+              <svg viewBox="0 0 50 50" class="dice-svg">
+                <!-- Diamond shape -->
+                <polygon points="25,3 47,25 25,47 3,25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                <!-- Center cross -->
+                <line x1="25" y1="3" x2="25" y2="47" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <line x1="3" y1="25" x2="47" y2="25" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <!-- Diagonal inner facets -->
+                <polygon points="25,12 38,25 25,38 12,25" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+                <text x="25" y="33" font-family="Inter" font-size="9" font-weight="700" fill="currentColor" text-anchor="middle">d8</text>
+              </svg>
+            </div>
+            <span class="dice-name">D8</span>
+            <div class="dice-controls">
+              <button class="btn-dice-adjust minus" onclick="adjustDice('d8', -1)">−</button>
+              <span class="dice-count" id="count-d8">0</span>
+              <button class="btn-dice-adjust plus" onclick="adjustDice('d8', 1)">+</button>
+            </div>
+          </div>
+
+          <!-- Dado D10 -->
+          <div class="dice-card" id="card-d10">
+            <div class="dice-icon-wrapper">
+              <svg viewBox="0 0 50 50" class="dice-svg">
+                <!-- Deltoid/Kite shape -->
+                <polygon points="25,3 46,18 25,47 4,18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                <!-- Facets -->
+                <line x1="25" y1="3" x2="25" y2="22" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <line x1="4" y1="18" x2="25" y2="22" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <line x1="46" y1="18" x2="25" y2="22" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <line x1="25" y1="47" x2="25" y2="22" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+                <!-- Upper diagonals -->
+                <line x1="25" y1="3" x2="13" y2="10" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+                <line x1="25" y1="3" x2="37" y2="10" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+                <text x="25" y="32" font-family="Inter" font-size="9" font-weight="700" fill="currentColor" text-anchor="middle">d10</text>
+              </svg>
+            </div>
+            <span class="dice-name">D10</span>
+            <div class="dice-controls">
+              <button class="btn-dice-adjust minus" onclick="adjustDice('d10', -1)">−</button>
+              <span class="dice-count" id="count-d10">0</span>
+              <button class="btn-dice-adjust plus" onclick="adjustDice('d10', 1)">+</button>
+            </div>
+          </div>
+
+          <!-- Dado D12 -->
+          <div class="dice-card" id="card-d12">
+            <div class="dice-icon-wrapper">
+              <svg viewBox="0 0 50 50" class="dice-svg">
+                <!-- Pentagonal outline -->
+                <polygon points="25,3 46,17 38,44 12,44 4,17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                <!-- Inner pentagon -->
+                <polygon points="25,18 36,26 31,38 19,38 14,26" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+                <!-- Radiating lines -->
+                <line x1="25" y1="3" x2="25" y2="18" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+                <line x1="46" y1="17" x2="36" y2="26" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+                <line x1="38" y1="44" x2="31" y2="38" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+                <line x1="12" y1="44" x2="19" y2="38" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+                <line x1="4" y1="17" x2="14" y2="26" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
+                <text x="25" y="32" font-family="Inter" font-size="9" font-weight="700" fill="currentColor" text-anchor="middle">d12</text>
+              </svg>
+            </div>
+            <span class="dice-name">D12</span>
+            <div class="dice-controls">
+              <button class="btn-dice-adjust minus" onclick="adjustDice('d12', -1)">−</button>
+              <span class="dice-count" id="count-d12">0</span>
+              <button class="btn-dice-adjust plus" onclick="adjustDice('d12', 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="btn-secondary" onclick="clearAllDice()">Limpiar Todo</button>
+        </div>
+
+        <hr class="panel-divider">
+
+        <h2 class="panel-title">2. Ajustar Modificadores y Dificultad</h2>
+        
+        <!-- DIFICULTAD (Tirada Requerida) -->
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="target-val">Tirada Requerida (Dificultad)</label>
+            <span class="control-value-badge" id="badge-target">8</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="target-val" min="2" max="40" value="8" oninput="updateTarget(this.value)">
+          </div>
+          <div class="presets-row">
+            <button class="btn-preset" onclick="setTargetPreset(6)">6 <small>Fácil</small></button>
+            <button class="btn-preset" onclick="setTargetPreset(8)">8 <small>Medio</small></button>
+            <button class="btn-preset" onclick="setTargetPreset(12)">12 <small>Difícil</small></button>
+            <button class="btn-preset" onclick="setTargetPreset(15)">15 <small>Heroico</small></button>
+            <button class="btn-preset" onclick="setTargetPreset(20)">20 <small>Villano</small></button>
+          </div>
+        </div>
+
+        <!-- MODIFICADOR -->
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="mod-val">Modificadores / Penalizadores</label>
+            <span class="control-value-badge" id="badge-mod">+0</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="mod-val" min="-10" max="20" value="0" oninput="updateModifier(this.value)">
+          </div>
+          <div class="presets-row">
+            <button class="btn-preset" onclick="adjustModifierPreset(-2)">-2</button>
+            <button class="btn-preset" onclick="adjustModifierPreset(-1)">-1</button>
+            <button class="btn-preset" onclick="setModifierPreset(0)">0</button>
+            <button class="btn-preset" onclick="adjustModifierPreset(1)">+1</button>
+            <button class="btn-preset" onclick="adjustModifierPreset(2)">+2</button>
+            <button class="btn-preset" onclick="adjustModifierPreset(5)">+5</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL DERECHO: Análisis e Interacción -->
+      <section class="panel panel-results">
+        <!-- SECCIÓN 3: Probabilidad en Tiempo Real -->
+        <div class="results-header-row">
+          <h2 class="panel-title">3. Análisis de Éxito</h2>
+        </div>
+
+        <div class="success-display">
+          <!-- Circular Probability Ring -->
+          <div class="probability-ring-wrapper">
+            <svg class="ring-svg" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="50" fill="none" stroke-width="8"></circle>
+              <circle class="ring-progress" id="prob-ring" cx="60" cy="60" r="50" fill="none" stroke-width="8" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+            </svg>
+            <div class="probability-text-container">
+              <span class="probability-number" id="success-percent">0.0%</span>
+              <span class="probability-label">ÉXITO</span>
+            </div>
+          </div>
+
+          <!-- Statistics -->
+          <div class="stats-panel">
+            <div class="stat-item">
+              <span class="stat-label">Media Esperada</span>
+              <span class="stat-value" id="stat-avg">0.0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Rango Posible</span>
+              <span class="stat-value" id="stat-range">0 - 0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="current-combination-bar">
+          <span class="comb-label">Mazo actual:</span>
+          <span class="comb-text" id="current-dice-combination">Ningún dado seleccionado</span>
+        </div>
+
+        <hr class="panel-divider">
+
+        <!-- SECCIÓN 4: Tiradas de Muestra y Rodar Dados -->
+        <div class="action-section">
+          <div class="action-buttons-row">
+            <button class="btn-secondary" id="btn-samples" onclick="generateSamples()" disabled>Generar 5 Muestras</button>
+            <button class="btn-primary" id="btn-roll" onclick="rollDiceInteractive()" disabled>
+              <span class="btn-content">
+                <svg viewBox="0 0 24 24" class="btn-icon">
+                  <path fill="currentColor" d="M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M12,6A1.5,1.5 0 0,1 13.5,7.5A1.5,1.5 0 0,1 12,9A1.5,1.5 0 0,1 10.5,7.5A1.5,1.5 0 0,1 12,6M7.5,10.5A1.5,1.5 0 0,1 9,12A1.5,1.5 0 0,1 7.5,13.5A1.5,1.5 0 0,1 6,12A1.5,1.5 0 0,1 7.5,10.5M7.5,15A1.5,1.5 0 0,1 9,16.5A1.5,1.5 0 0,1 7.5,18A1.5,1.5 0 0,1 6,16.5A1.5,1.5 0 0,1 7.5,15M12,10.5A1.5,1.5 0 0,1 13.5,12A1.5,1.5 0 0,1 12,13.5A1.5,1.5 0 0,1 10.5,12A1.5,1.5 0 0,1 12,10.5M12,15A1.5,1.5 0 0,1 13.5,16.5A1.5,1.5 0 0,1 12,18A1.5,1.5 0 0,1 10.5,16.5A1.5,1.5 0 0,1 12,15M16.5,10.5A1.5,1.5 0 0,1 18,12A1.5,1.5 0 0,1 16.5,13.5A1.5,1.5 0 0,1 15,12A1.5,1.5 0 0,1 16.5,10.5M16.5,15A1.5,1.5 0 0,1 18,16.5A1.5,1.5 0 0,1 16.5,18A1.5,1.5 0 0,1 15,16.5A1.5,1.5 0 0,1 16.5,15Z"/>
+                </svg>
+                ¡Tirar Dados!
+              </span>
+            </button>
+          </div>
+
+          <!-- Interactive Dice Tray Area -->
+          <div class="dice-tray-container">
+            <div class="dice-tray-placeholder" id="tray-placeholder">
+              Añade dados en el panel izquierdo y pulsa "¡Tirar Dados!" para ver la magia.
+            </div>
+            
+            <!-- Area where physical rolling dice appear -->
+            <div class="dice-tray-active hidden" id="tray-active">
+              <div class="rolled-dice-grid" id="rolled-dice-grid"></div>
+              
+              <!-- Result board -->
+              <div class="roll-result-board hidden" id="roll-result-board">
+                <div class="roll-formula">
+                  <span id="formula-dice">1d8 + 2d6</span>
+                  <span class="formula-operator" id="formula-sign">+</span>
+                  <span id="formula-mod">3</span>
+                  <span class="formula-equal">=</span>
+                  <span class="formula-total" id="formula-total">13</span>
+                </div>
+                <div class="result-outcome-badge" id="outcome-badge">¡ÉXITO!</div>
+                <div class="result-comparison" id="outcome-comparison">Obtenido 13 vs Dificultad 8</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sample Rolls Display Area -->
+          <div class="samples-container hidden" id="samples-container">
+            <h3 class="samples-title">Muestras de Simulaciones Rápidas (5 tiradas de prueba)</h3>
+            <div class="samples-list" id="samples-list">
+              <!-- Dynamically populated sample rolls -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Historial de tiradas anteriores -->
+    <section class="panel panel-history">
+      <div class="history-header" onclick="toggleHistory()">
+        <h2 class="panel-title history-title">
+          <svg viewBox="0 0 24 24" class="title-icon">
+            <path fill="currentColor" d="M13,3A9,9 0 0,0 4,12H1L4.89,15.89L4.9,16L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18 8.22,16.41L6.74,17.89C8.28,19.82 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3M12,8V13L16.28,15.54L17,14.29L13.5,12.2V8H12Z"/>
+          </svg>
+          Historial de Tiradas Recientes
+        </h2>
+        <span class="history-toggle-arrow" id="history-arrow">▼</span>
+      </div>
+      <div class="history-content hidden" id="history-content">
+        <div class="history-empty" id="history-empty">No hay tiradas registradas aún. ¡Tira los dados para empezar tu historial!</div>
+        <div class="history-list hidden" id="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Diseñado para los aventureros de Pathfinder Adventure Card Game. ¡Que las bendiciones te acompañen!</p>
+  </footer>
+
+  <!-- Javascript File -->
+  <script src="script.js"></script>
+</body>
+</html>
